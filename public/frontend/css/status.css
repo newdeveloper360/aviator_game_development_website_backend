@@ -1,0 +1,117 @@
+:root {
+    color-scheme: light;
+    --status-ink: #241719;
+    --status-muted: #604a4d;
+    --status-accent: #c7091c;
+    --status-accent-hover: #a50818;
+    --status-border: #f0dcdd;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+.status-page {
+    min-height: 100dvh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    color: var(--status-ink);
+    background: #291c21;
+    font: 1rem/1.6 "DM Sans", "Segoe UI", sans-serif;
+}
+
+.status-header {
+    padding: .875rem max(1.25rem, calc((100% - 76rem) / 2));
+    border-top: .4rem solid #291c21;
+    background: #fff;
+}
+
+.status-brand {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.status-brand img {
+    display: block;
+    width: min(12.5rem, 55vw);
+    height: auto;
+}
+
+.status-main {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: clamp(2rem, 8vh, 6rem) 1rem;
+    background:
+        radial-gradient(ellipse at 85% 25%, #7e2a4b, transparent 55%),
+        linear-gradient(125deg, #201219 15%, #371728 70%, #5b2136);
+}
+
+.status-card {
+    width: min(100%, 37rem);
+    padding: clamp(1.5rem, 6vw, 3.5rem);
+    border: 1px solid var(--status-border);
+    border-radius: 1.25rem;
+    background: #fffaf9;
+    box-shadow: 0 16px 50px #1c0c173d;
+}
+
+.status-label {
+    margin: 0 0 .625rem;
+    color: var(--status-accent-hover);
+    font-weight: 700;
+}
+
+.status-title {
+    margin: 0;
+    font: 800 clamp(2rem, 5vw, 3.25rem)/1.12 Manrope, "Segoe UI", sans-serif;
+    letter-spacing: -.04em;
+}
+
+.status-description {
+    margin: 1rem 0 0;
+    color: var(--status-muted);
+}
+
+.status-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: 1.5rem;
+}
+
+.status-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: .5rem 1rem;
+    border: 1px solid var(--status-border);
+    border-radius: .625rem;
+    color: var(--status-accent-hover);
+    background: #fff;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.status-button:hover {
+    background: #fff0ef;
+}
+
+.status-button-primary {
+    border-color: transparent;
+    color: #fff;
+    background: var(--status-accent);
+}
+
+.status-button-primary:hover {
+    background: var(--status-accent-hover);
+}
+
+.status-page :focus-visible {
+    outline: 3px solid var(--status-accent);
+    outline-offset: 4px;
+}
