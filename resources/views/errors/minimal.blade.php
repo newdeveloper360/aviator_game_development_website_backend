@@ -6,14 +6,14 @@
     <meta name="robots" content="noindex, nofollow">
     @php($siteLabel = ($globalSetting ?? null)?->company_name ?: config('app.name'))
     <title>@yield('title') — {{ $siteLabel }}</title>
-    <link rel="icon" href="{{ asset('frontend/images/favicon-96.png') }}" type="image/png">
-    <link href="{{ asset('frontend/css/fonts.css') }}" rel="stylesheet">
-    <link href="{{ asset('frontend/css/status.css') }}" rel="stylesheet">
+    <link rel="icon" href="{{ asset('assets/frontend/images/favicon-96.png') }}" type="image/png">
+    <link href="{{ asset('assets/frontend/css/fonts.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/frontend/css/status.css') }}" rel="stylesheet">
 </head>
 <body class="status-page">
     <header class="status-header">
         <a class="status-brand" href="{{ url('/') }}">
-            <img src="{{ asset('frontend/images/logo-660.png') }}" width="660" height="231" alt="{{ $siteLabel }}">
+            <img src="{{ asset('assets/frontend/images/logo-660.png') }}" width="660" height="231" alt="{{ $siteLabel }}">
         </a>
     </header>
     <main class="status-main">

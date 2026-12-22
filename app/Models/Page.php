@@ -19,7 +19,6 @@ class Page extends Model
         'home' => 'home',
         'about-us' => 'about',
         'service' => 'service',
-        'team' => 'team',
         'contact-us' => 'contact',
         'faq' => 'faq',
     ];

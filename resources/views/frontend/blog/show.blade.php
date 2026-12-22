@@ -12,45 +12,39 @@
 @endsection
 
 @section('content')
+    @php
+      [$articleHtml, $headings] = \App\View\AviatorContent::policyContent(
+          \App\View\AviatorContent::resolveEditorImages((string) $blog->content),
+          'article-section-'
+      );
+      $articleUrl = route('frontend.blog.show', $blog->slug);
+      $shareUrl = rawurlencode($articleUrl);
+    @endphp
     <article class="blog-article" data-article aria-labelledby="article-title">
       <header class="sub-hero article-header">
         <div class="site-width">
-          <nav class="page-breadcrumb" aria-label="Breadcrumb"><a href="{{ rtrim(url('/'), '/') }}/">Home</a><span aria-hidden="true">/</span><a href="{{ rtrim(url('/'), '/') }}/blog">Blog</a><span aria-hidden="true">/</span><span aria-current="page" aria-label="{{ $blog->title }}">Article</span></nav>
-          <div class="article-meta">
-            <span class="feature-label">Studio notes</span>
-            @if($blog->created_at)<time datetime="{{ $blog->created_at->toDateString() }}">{{ $blog->created_at->format('M j, Y') }}</time>@endif
-          </div>
+          <nav class="page-breadcrumb" aria-label="Breadcrumb"><a href="{{ rtrim(url('/'), '/') }}/">Home</a><span class="ui-icon icon-angle-right" aria-hidden="true"></span><a href="{{ rtrim(url('/'), '/') }}/blog">Blog</a><span class="ui-icon icon-angle-right" aria-hidden="true"></span><span aria-current="page" aria-label="{{ $blog->title }}">Article</span></nav>
           <h1 id="article-title">{{ $blog->title }}</h1>
           @if(filled($blog->short_description))<p class="article-lead">{{ $blog->short_description }}</p>@endif
         </div>
       </header>
-      <div class="article-content">
+      <div class="site-width article-content blog-with-sidebar article-layout">
+        <div class="blog-main">
         @if(filled($blog->featured_image))
-          @php($coverBase = 'frontend/images/blogs/'.basename($blog->featured_image))
+          @php($coverBase = 'assets/frontend/images/blogs/'.basename($blog->featured_image))
           <img class="article-cover" src="{{ asset('storage/'.$blog->featured_image) }}"
                @if(is_file(public_path($coverBase.'-768.webp')) && is_file(public_path($coverBase.'-1536.webp')))
                  srcset="{{ asset($coverBase.'-768.webp') }} 768w, {{ asset($coverBase.'-1536.webp') }} 1536w"
-                 sizes="(max-width: 800px) 95vw, 760px"
+                 sizes="(max-width: 850px) 94vw, 760px"
                @endif
                alt="{{ $blog->title }}" width="1600" height="900" decoding="async">
         @endif
         <div class="article-body">
-          {!! \App\View\AviatorContent::resolveEditorImages((string) $blog->content) !!}
+          {!! $articleHtml !!}
         </div>
-        <div class="article-share">
-          <button class="btn button button-outline" type="button" data-copy-article hidden>Copy article link</button>
-          <p role="status" data-copy-status></p>
-          <label class="article-copy-field" hidden>Article link<input type="url" readonly></label>
-        </div>
-        @if(filled($globalSetting?->company_name))
-          <aside class="article-author" aria-label="About the author">
-            <img src="{{ asset('frontend/images/favicon-96.png') }}" width="44" height="44" loading="lazy" alt="">
-            <strong><a href="{{ route('frontend.about') }}" rel="author">{{ $globalSetting->company_name }}</a></strong>
-          </aside>
-        @endif
         @if($relatedPosts->isNotEmpty() || $internalPosts->isNotEmpty())
           <section class="article-related" aria-labelledby="related-title">
-            <div class="article-related-heading"><h2 id="related-title">Related articles</h2><a class="inline-link" href="{{ route('frontend.blog.index') }}">View all articles <span aria-hidden="true">↗</span></a></div>
+            <div class="article-related-heading"><h2 id="related-title">Related articles</h2><a class="inline-link" href="{{ route('frontend.blog.index') }}">View all articles <span class="ui-icon icon-arrow-right" aria-hidden="true"></span></a></div>
             <div class="article-related-grid">
               @foreach($relatedPosts as $post)
                 @include('frontend.pages.partials.blog-card', ['post' => $post, 'articleLink' => false])
@@ -65,6 +59,36 @@
             @endif
           </section>
         @endif
+        </div>
+        <aside class="blog-sidebar" aria-label="Article navigation and sharing">
+          <nav class="info-card blog-sidebar-card" aria-labelledby="article-contents">
+            <h2 id="article-contents">On this page</h2>
+            <ul class="blog-sidebar-links">
+              <li><a href="#article-title">Article overview</a></li>
+              @foreach($headings as $heading)
+                <li><a href="#{{ rawurlencode($heading['id']) }}">{{ $heading['title'] }}</a></li>
+              @endforeach
+            </ul>
+          </nav>
+          <section class="info-card blog-sidebar-card" aria-labelledby="share-title">
+            <h2 id="share-title">Share</h2>
+            <div class="article-share">
+              <a class="button button-outline" href="https://www.facebook.com/sharer/sharer.php?u={{ $shareUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook"><span class="ui-icon icon-facebook" aria-hidden="true"></span></a>
+              <a class="button button-outline" href="https://x.com/intent/tweet?url={{ $shareUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Share on X"><span aria-hidden="true">𝕏</span></a>
+              <a class="button button-outline" href="https://www.linkedin.com/sharing/share-offsite/?url={{ $shareUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn"><span aria-hidden="true">in</span></a>
+              <button class="button button-outline" type="button" data-copy-article="{{ $articleUrl }}" aria-label="Copy article link" hidden><span class="ui-icon icon-copy" aria-hidden="true"></span></button>
+            </div>
+            <p role="status" data-copy-status></p>
+            <label class="article-copy-field" hidden>Article link<input type="url" readonly></label>
+          </section>
+          <section class="info-card blog-sidebar-card" aria-labelledby="article-blog-title">
+            <h2 id="article-blog-title">Blog</h2>
+            <div class="blog-sidebar-actions">
+              <a class="btn button button-outline" href="{{ route('frontend.blog.index') }}">Browse Aviator guides</a>
+              <a class="btn button button-main" href="{{ route('frontend.contact') }}#contact-form">Discuss your Aviator project</a>
+            </div>
+          </section>
+        </aside>
       </div>
     </article>
 @endsection

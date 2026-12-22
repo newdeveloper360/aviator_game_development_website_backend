@@ -26,47 +26,6 @@ for (const button of document.querySelectorAll("[data-open]")) {
   button.addEventListener("click", () => document.getElementById(button.dataset.open).showModal());
 }
 
-const film = document.querySelector("#flight-reel");
-if (film) {
-  const playButton = document.querySelector("[data-video-toggle]");
-  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let shouldPlay = !motion.matches;
-  let inView = false;
-
-  function syncFilm() {
-    if (!shouldPlay || !inView || document.hidden) {
-      film.pause();
-      return;
-    }
-    if (!film.hasAttribute("src")) film.src = film.dataset.videoSrc;
-    film.muted = true;
-    film.play().catch(() => {
-      playButton.textContent = "Play background video";
-    });
-  }
-
-  playButton.hidden = false;
-  playButton.addEventListener("click", () => {
-    shouldPlay = film.paused;
-    syncFilm();
-  });
-  film.addEventListener("play", () => {
-    playButton.textContent = "Pause background video";
-  });
-  film.addEventListener("pause", () => {
-    playButton.textContent = "Play background video";
-  });
-  new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting;
-    syncFilm();
-  }, { threshold: 0.12 }).observe(film);
-  motion.addEventListener("change", () => {
-    shouldPlay = !motion.matches;
-    syncFilm();
-  });
-  document.addEventListener("visibilitychange", syncFilm);
-}
-
 const preview = document.querySelector("#flight-demo");
 if (preview) {
   const launch = preview.querySelector("[data-launch]");
@@ -119,14 +78,13 @@ if (copyArticle) {
   const address = copyField.querySelector("input");
   copyArticle.hidden = false;
   copyArticle.addEventListener("click", async () => {
-    const url = new URL(location.href);
-    url.hash = "";
+    const url = copyArticle.dataset.copyArticle;
     try {
-      await navigator.clipboard.writeText(url.href);
+      await navigator.clipboard.writeText(url);
       copyField.hidden = true;
       copyStatus.textContent = "Article link copied.";
     } catch {
-      address.value = url.href;
+      address.value = url;
       copyField.hidden = false;
       address.focus();
       address.select();

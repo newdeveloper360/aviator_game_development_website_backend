@@ -6,7 +6,7 @@
     <main class="login-page" aria-labelledby="login-heading">
         <div class="login-panel">
             <div class="login-content">
-                <img class="login-logo" src="{{ asset('frontend/images/logo.png') }}" width="2121" height="741" alt="{{ config('app.name') }}">
+                <img class="login-logo" src="{{ asset('assets/frontend/images/logo.png') }}" width="2121" height="741" alt="{{ config('app.name') }}">
 
                 <div class="login-intro">
                     <h1 id="login-heading">{{ __('Admin sign in') }}</h1>
@@ -48,7 +48,7 @@
             </div>
         </div>
         <div class="login-art" aria-hidden="true">
-            <img src="{{ asset('frontend/images/aviator-flight.png') }}" width="1536" height="1024" alt="">
+            <img src="{{ asset('assets/frontend/images/aviator-flight.png') }}" width="1536" height="1024" alt="">
         </div>
     </main>
 @endsection

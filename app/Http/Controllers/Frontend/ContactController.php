@@ -23,7 +23,7 @@ class ContactController extends Controller
             'metaDescription' => 'Contact '.$company.' for an Aviator game development quote, a demo, or help planning an API or operator dashboard.',
             'metaKeywords' => 'contact Aviator game developers, Aviator game development quote, Aviator demo',
             'metaCanonical' => route('frontend.contact'),
-            'metaOgImage' => 'frontend/images/aviator-studio-laptop.png',
+            'metaOgImage' => 'assets/frontend/images/aviator-studio-laptop.png',
             'faqQuickLinks' => Faq::query()->active()->ordered()->take(4)->get(),
             'legalPages' => $legalPages,
             'privacyPolicy' => $legalPages->get(Page::PRIVACY_POLICY_SLUG),

@@ -3,7 +3,7 @@
 @php
     // Only individual posts and CMS pages carry record-based dates.
     $blogRoot = route('frontend.blog.index');
-    $entries = collect($items)->push(['loc' => route('frontend.team')])->unique('loc');
+    $entries = collect($items)->unique('loc');
     $hasArticles = $entries->contains(fn ($entry) => str_starts_with($entry['loc'], $blogRoot.'/')
         && !str_starts_with($entry['loc'], $blogRoot.'/page/'));
 @endphp

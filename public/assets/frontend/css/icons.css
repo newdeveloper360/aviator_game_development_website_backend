@@ -1,0 +1,44 @@
+/* Flaticon Uicons 3.3.1. Glyph outlines from Regular Rounded, Solid Rounded and Brands. */
+.ui-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; vertical-align: -0.12em; }
+.ui-icon::before { content: ""; display: block; width: 1em; height: 1em; flex: none; background: currentColor; mask: var(--icon-image) center / contain no-repeat; }
+
+.icon-angle-down { --icon-image: url("../icons/angle-down.svg"); }
+.icon-angle-right { --icon-image: url("../icons/angle-right.svg"); }
+.icon-api { --icon-image: url("../icons/api.svg"); }
+.icon-arrow-left { --icon-image: url("../icons/arrow-left.svg"); }
+.icon-arrow-right { --icon-image: url("../icons/arrow-right.svg"); }
+.icon-arrow-up { --icon-image: url("../icons/arrow-up.svg"); }
+.icon-arrow-up-right { --icon-image: url("../icons/arrow-up-right.svg"); }
+.icon-chart-line-up { --icon-image: url("../icons/chart-line-up.svg"); }
+.icon-check { --icon-image: url("../icons/check.svg"); }
+.icon-clipboard-check { --icon-image: url("../icons/clipboard-check.svg"); }
+.icon-copy { --icon-image: url("../icons/copy.svg"); }
+.icon-cross { --icon-image: url("../icons/cross.svg"); }
+.icon-envelope { --icon-image: url("../icons/envelope.svg"); }
+.icon-facebook { --icon-image: url("../icons/facebook.svg"); }
+.icon-globe { --icon-image: url("../icons/globe.svg"); }
+.icon-instagram { --icon-image: url("../icons/instagram.svg"); }
+.icon-key { --icon-image: url("../icons/key.svg"); }
+.icon-marker { --icon-image: url("../icons/marker.svg"); }
+.icon-menu-burger { --icon-image: url("../icons/menu-burger.svg"); }
+.icon-palette { --icon-image: url("../icons/palette.svg"); }
+.icon-paper-plane { --icon-image: url("../icons/paper-plane.svg"); }
+.icon-phone-call { --icon-image: url("../icons/phone-call.svg"); }
+.icon-plane { --icon-image: url("../icons/plane.svg"); }
+.icon-play { --icon-image: url("../icons/play.svg"); }
+.icon-plug { --icon-image: url("../icons/plug.svg"); }
+.icon-pulse { --icon-image: url("../icons/pulse.svg"); }
+.icon-refresh { --icon-image: url("../icons/refresh.svg"); }
+.icon-rocket { --icon-image: url("../icons/rocket.svg"); }
+.icon-smartphone { --icon-image: url("../icons/smartphone.svg"); }
+.icon-user { --icon-image: url("../icons/user.svg"); }
+.icon-user-gear { --icon-image: url("../icons/user-gear.svg"); }
+.icon-wallet { --icon-image: url("../icons/wallet.svg"); }
+.icon-youtube { --icon-image: url("../icons/youtube.svg"); }
+.icon-calendar-clock-solid { --icon-image: url("../icons/calendar-clock-solid.svg"); }
+.icon-rotate-right-solid { --icon-image: url("../icons/rotate-right-solid.svg"); }
+.icon-smartphone-solid { --icon-image: url("../icons/smartphone-solid.svg"); }
+.icon-user-lock-solid { --icon-image: url("../icons/user-lock-solid.svg"); }
+.icon-file-invoice-solid { --icon-image: url("../icons/file-invoice-solid.svg"); }
+.icon-clipboard-check-solid { --icon-image: url("../icons/clipboard-check-solid.svg"); }
+.icon-laptop-solid { --icon-image: url("../icons/laptop-solid.svg"); }

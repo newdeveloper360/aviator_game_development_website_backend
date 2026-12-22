@@ -353,8 +353,16 @@ body.admin-body {
 }
 
 /* Backend forms: CKEditor & required field markers */
-.ck.ck-editor__editable_inline {
-    min-height: 280px;
+.ck.ck-editor__editable_inline,
+#blog-content-editor,
+#page-content-editor {
+    height: clamp(240px, 55vh, 480px);
+    overflow-y: auto;
+}
+
+#blog-content-editor,
+#page-content-editor {
+    resize: none;
 }
 
 .form-label .form-required-mark {

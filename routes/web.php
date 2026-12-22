@@ -36,7 +36,6 @@ Route::middleware('site.maintenance')->name('frontend.')->group(function () {
     Route::get('/contact-us', [FrontendContactController::class, 'index'])->name('contact');
     Route::post('/contact-us', [FrontendContactController::class, 'store'])->name('contact.store');
     Route::get('/page/{slug}', [FrontendPageController::class, 'dynamic'])->name('page.show');
-    Route::view('/team', 'frontend.pages.team')->name('team');
 });
 
 Route::prefix('admin')->middleware(['auth', 'admin'])->name('backend.')->group(function () {

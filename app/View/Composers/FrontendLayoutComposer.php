@@ -46,7 +46,7 @@ class FrontendLayoutComposer
         $image = $this->absoluteUrl($data['metaOgImage'] ?? null);
 
         if ($image === null || $image === '') {
-            $image = $this->absoluteUrl('frontend/images/aviator-flight.png');
+            $image = $this->absoluteUrl('assets/frontend/images/aviator-flight.png');
         }
 
         $ogType = $data['ogType'] ?? 'website';
@@ -65,6 +65,11 @@ class FrontendLayoutComposer
             'twitter_card' => $twitterCard,
         ]);
 
+        $view->with('studioContact', $this->contactDetails($global));
+    }
+
+    public function contactDetails(?Setting $global): array
+    {
         $phone = trim((string) $global?->mobile);
         $digits = preg_replace('/\D+/', '', $phone);
         $international = str_starts_with($phone, '+');
@@ -86,14 +91,15 @@ class FrontendLayoutComposer
             }
         }
 
-        $view->with('studioContact', [
+        return [
             'email' => filter_var($email, FILTER_VALIDATE_EMAIL) ?: null,
             'phone' => $validPhone ? $phone : null,
             'phone_url' => $validPhone ? 'tel:+'.$digits : null,
+            'whatsapp_url' => $validPhone ? 'https://wa.me/'.$digits : null,
             'address' => $address,
             'website' => $this->publicLink($global?->website),
             'social_links' => $socialLinks,
-        ]);
+        ];
     }
 
     private function publicLink(?string $value): ?string

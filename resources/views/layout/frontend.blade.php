@@ -6,12 +6,12 @@
   @php
     $homeUrl = rtrim(route('frontend.home'), '/').'/';
     $canonical = request()->routeIs('frontend.home') ? $homeUrl : $seo['canonical'];
-    $title = $seo['page_title'] ?: html_entity_decode(trim($__env->yieldContent('title', e($seo['site_title']))));
+    $templateTitle = html_entity_decode(trim($__env->yieldContent('title', e($seo['site_title']))));
+    $title = request()->routeIs('frontend.home') && blank($managedPage?->meta_title)
+        ? $templateTitle : ($seo['page_title'] ?: $templateTitle);
     $description = trim((string) ($managedPage?->meta_description ?? ''));
     if ($description === '') {
-        $description = request()->routeIs('frontend.home')
-            ? $seo['meta_description']
-            : (html_entity_decode(trim($__env->yieldContent('description'))) ?: $seo['meta_description']);
+        $description = html_entity_decode(trim($__env->yieldContent('description'))) ?: $seo['meta_description'];
     }
     $description = str($description)->stripTags()->squish()->toString();
     if (isset($blog) && (blank($blog->meta_description) || $description === $title)) {
@@ -37,11 +37,13 @@
         $title .= ' – Page '.$blogCurrentPage;
         $description = 'Page '.$blogCurrentPage.'. '.$description;
     }
-    $shareImage = $seo['image'] === asset('frontend/images/logo.png')
-        ? asset('frontend/images/logo-660.png') : $seo['image'];
+    $shareImage = match ($seo['image']) {
+        asset('assets/frontend/images/logo.png') => asset('assets/frontend/images/logo-660.png'),
+        asset('assets/frontend/images/aviator-devices-hero.png'),
+        asset('assets/frontend/images/aviator-studio-laptop.png') => asset('assets/frontend/images/aviator-flight.png'),
+        default => $seo['image'],
+    };
     $shareAlt = match (basename($shareImage)) {
-        'aviator-devices-hero.png' => 'Aviator game interface on desktop and mobile',
-        'aviator-studio-laptop.png' => 'Aviator round and player controls on a laptop',
         'aviator-flight.png' => 'Red aircraft in flight against a purple sky',
         'logo-660.png' => $seo['site_name'].' logo',
         default => $blog->title ?? $title,
@@ -58,7 +60,7 @@
   <meta property="og:site_name" content="{{ $seo['site_name'] }}">
   <meta property="og:image" content="{{ $shareImage }}">
   <meta property="og:image:alt" content="{{ $shareAlt }}">
-  @if(in_array(basename($shareImage), ['logo-660.png', 'aviator-devices-hero.png', 'aviator-studio-laptop.png', 'aviator-flight.png'], true))
+  @if(in_array(basename($shareImage), ['logo-660.png', 'aviator-flight.png'], true))
     <meta property="og:image:width" content="{{ basename($shareImage) === 'logo-660.png' ? 660 : 1536 }}">
     <meta property="og:image:height" content="{{ basename($shareImage) === 'logo-660.png' ? 231 : 1024 }}">
     <meta property="og:image:type" content="image/png">
@@ -69,27 +71,24 @@
   <meta name="twitter:image" content="{{ $shareImage }}">
   <meta name="twitter:image:alt" content="{{ $shareAlt }}">
   @yield('meta')
-  <link rel="icon" href="{{ asset('frontend/images/favicon-96.png') }}" type="image/png" sizes="96x96">
+  <link rel="icon" href="{{ asset('assets/frontend/images/favicon-96.png') }}" type="image/png" sizes="96x96">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   @if(request()->routeIs('frontend.home'))
-    <link rel="preload" as="image" href="{{ asset('frontend/images/aviator-flight.webp') }}" type="image/webp" fetchpriority="high">
+    <link rel="preload" as="image" href="{{ asset('assets/frontend/images/aviator-flight.webp') }}" type="image/webp" fetchpriority="high">
   @endif
-  <link rel="preload" as="font" type="font/woff2" href="{{ asset('frontend/fonts/manrope-latin.woff2') }}" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="{{ asset('frontend/fonts/dmsans-latin.woff2') }}" crossorigin>
-  <link href="{{ asset('frontend/css/fonts.css') }}" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="{{ asset('assets/frontend/fonts/manrope-latin.woff2') }}" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="{{ asset('assets/frontend/fonts/dmsans-latin.woff2') }}" crossorigin>
+  <link href="{{ asset('assets/frontend/css/fonts.css') }}" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-  @if($studioContact['social_links'])
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet"></noscript>
-  @endif
-  <link href="{{ asset('frontend/css/style.css') }}" rel="stylesheet">
-  <script src="{{ asset('frontend/js/script.js') }}" defer></script>
+  <link href="{{ asset('assets/frontend/css/icons.css') }}" rel="stylesheet">
+  <link href="{{ asset('assets/frontend/css/style.css') }}" rel="stylesheet">
+  <script src="{{ asset('assets/frontend/js/script.js') }}" defer></script>
   @unless($noIndex)
     @php
       $organization = array_filter([
           '@type' => 'Organization', '@id' => $homeUrl.'#organization',
           'name' => $seo['site_name'], 'url' => $homeUrl,
-          'logo' => ['@type' => 'ImageObject', 'url' => asset('frontend/images/logo-660.png'), 'width' => 660, 'height' => 231],
+          'logo' => ['@type' => 'ImageObject', 'url' => asset('assets/frontend/images/logo-660.png'), 'width' => 660, 'height' => 231],
           'sameAs' => array_column($studioContact['social_links'], 'url'),
           'email' => $studioContact['email'], 'telephone' => $studioContact['phone'],
       ]);
@@ -125,7 +124,7 @@
       if (request()->routeIs('frontend.home', 'frontend.about') || !empty($blog->featured_image)) {
           $webPage['primaryImageOfPage'] = [
               '@type' => 'ImageObject', '@id' => $canonical.'#image',
-              'url' => request()->routeIs('frontend.about') ? asset('frontend/images/aviator-flight.webp') : $shareImage,
+              'url' => request()->routeIs('frontend.about') ? asset('assets/frontend/images/aviator-flight.webp') : $shareImage,
           ];
       }
       if (request()->routeIs('frontend.faq') && $faqs->isNotEmpty()) {
@@ -168,7 +167,18 @@
     @yield('content')
   </main>
   @include('frontend.pages.partials.footer')
+  <a class="quick-help"
+     href="{{ $studioContact['whatsapp_url'] ?? route('frontend.contact').'#contact-form' }}"
+     @if($studioContact['whatsapp_url']) target="_blank" rel="noopener noreferrer" aria-label="Need help? Chat on WhatsApp"
+     @else aria-label="Need help? Contact the studio" @endif>
+    <span class="quick-help-icon"><img src="{{ asset('assets/frontend/images/whatsapp-help.png') }}" width="1080" height="1080" alt=""></span>
+    <span class="quick-help-label">Need help?</span>
+  </a>
   @yield('overlays')
+
+    <!-- Contact Popup Model -->
+    <script src="https://crm-backend.developer360.in/sdk/enquiry.v1.js" defer></script>
+  
   @stack('scripts')
 </body>
 </html>

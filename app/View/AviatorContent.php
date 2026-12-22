@@ -6,7 +6,7 @@ use DOMDocument;
 
 class AviatorContent
 {
-    public static function policyContent(string $html): array
+    public static function policyContent(string $html, string $headingPrefix = 'policy-section-'): array
     {
         $document = new DOMDocument();
         $document->loadHTML(
@@ -28,7 +28,7 @@ class AviatorContent
             if ($id === '') {
                 $number = count($headings) + 1;
                 do {
-                    $id = 'policy-section-'.$number++;
+                    $id = $headingPrefix.$number++;
                 } while ($document->getElementById($id) !== null);
                 $element->setAttribute('id', $id);
             }

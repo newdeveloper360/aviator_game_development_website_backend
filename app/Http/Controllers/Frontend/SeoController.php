@@ -57,7 +57,7 @@ class SeoController extends Controller
         }
 
         $staticRoutes = array_column($static, 'route');
-        foreach (Page::query()->select('slug', 'updated_at', 'created_at')->cursor() as $page) {
+        foreach (Page::query()->where('slug', '!=', 'team')->select('slug', 'updated_at', 'created_at')->cursor() as $page) {
             if (in_array($page->websiteRoute(), $staticRoutes, true)) {
                 continue;
             }

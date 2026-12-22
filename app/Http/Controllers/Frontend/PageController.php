@@ -20,7 +20,7 @@ class PageController extends Controller
             'metaDescription' => 'Meet '.$company.' and learn how we design, build, integrate, and test Aviator-style games.',
             'metaKeywords' => 'about '.$company.', Aviator game developers, Aviator development studio',
             'metaCanonical' => route('frontend.about'),
-            'metaOgImage' => 'frontend/images/aviator-studio-laptop.png',
+            'metaOgImage' => 'assets/frontend/images/aviator-studio-laptop.png',
         ]);
     }
 
@@ -32,7 +32,7 @@ class PageController extends Controller
             'metaDescription' => $company.' FAQs cover custom and white label builds, branding, mobile browsers, platform integration, and project scope.',
             'metaKeywords' => 'Aviator development FAQ, Aviator app cost, Aviator software questions',
             'metaCanonical' => route('frontend.faq'),
-            'metaOgImage' => 'frontend/images/logo.png',
+            'metaOgImage' => 'assets/frontend/images/logo.png',
             'faqs' => Faq::query()->active()->ordered()->get(),
         ]);
     }
@@ -45,14 +45,14 @@ class PageController extends Controller
             'metaDescription' => $company.' offers custom and white label game builds, player interface design, platform APIs, and operator reporting.',
             'metaKeywords' => 'Aviator development services, Aviator app development company, Aviator admin panel, Aviator API development',
             'metaCanonical' => route('frontend.service'),
-            'metaOgImage' => 'frontend/images/aviator-flight.png',
+            'metaOgImage' => 'assets/frontend/images/aviator-flight.png',
             'serviceFaqs' => Faq::query()->active()->ordered()->get(),
         ]);
     }
 
     public function dynamic(string $slug): View|RedirectResponse
     {
-        $page = Page::where('slug', $slug)->firstOrFail();
+        $page = Page::where('slug', $slug)->where('slug', '!=', 'team')->firstOrFail();
 
         if ($route = $page->websiteRoute()) {
             return redirect()->route($route, request()->query(), 301);
@@ -75,7 +75,7 @@ class PageController extends Controller
             $viewData['metaKeywords'] = (string) $page->meta_keywords;
         }
 
-        $viewData['metaOgImage'] = 'frontend/images/logo.png';
+        $viewData['metaOgImage'] = 'assets/frontend/images/logo.png';
 
         return view('frontend.pages.dynamic', $viewData);
     }

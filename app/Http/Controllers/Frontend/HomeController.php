@@ -20,7 +20,7 @@ class HomeController extends Controller
             'metaDescription' => $company.' builds custom and white label Aviator games, operator dashboards, and APIs for account, wallet, and game integration.',
             'metaKeywords' => 'Aviator game development, white label Aviator games, Aviator admin panel, Aviator API integration',
             'metaCanonical' => url('/'),
-            'metaOgImage' => 'frontend/images/aviator-devices-hero.png',
+            'metaOgImage' => 'assets/frontend/images/aviator-devices-hero.png',
         ]);
     }
 }

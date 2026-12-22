@@ -12,7 +12,7 @@ use Illuminate\View\View;
 
 class BlogController extends Controller
 {
-    private const FALLBACK_OG_IMAGE = 'frontend/images/aviator-flight.png';
+    private const FALLBACK_OG_IMAGE = 'assets/frontend/images/aviator-flight.png';
 
     private const PER_PAGE = 6;
 
@@ -31,11 +31,11 @@ class BlogController extends Controller
     ];
 
     private const CATEGORY_LABELS = [
-        'payment' => 'Payments & wallets',
-        'security' => 'Security',
-        'seo' => 'SEO & marketing',
-        'business' => 'Business',
-        'platform' => 'Aviator & platform',
+        'payment' => 'Wallet integration & payouts',
+        'security' => 'Player & platform security',
+        'seo' => 'Gaming site SEO & marketing',
+        'business' => 'Operator workflows & growth',
+        'platform' => 'Aviator game & API integration',
     ];
 
     public function index(Request $request): View|RedirectResponse
@@ -90,6 +90,16 @@ class BlogController extends Controller
             ],
         ];
 
+        $recentPosts = Blog::query()->latest()->orderByDesc('id')->limit(6)->get(['slug', 'title', 'created_at']);
+        $popularTags = Blog::query()->latest()->limit(30)->pluck('meta_keywords')
+            ->flatMap(fn ($keywords) => preg_split('/[,;\r\n]+/', (string) $keywords))
+            ->map(fn ($tag) => trim($tag))
+            ->filter(fn ($tag) => $tag !== '')
+            ->groupBy(fn ($tag) => mb_strtolower($tag))
+            ->sortByDesc(fn (Collection $matches) => $matches->count())
+            ->take(12)
+            ->map(fn (Collection $matches) => $matches->first());
+
         return view('frontend.blog.index', [
             'featuredPost' => $featured,
             'blogs' => $blogs,
@@ -97,6 +107,9 @@ class BlogController extends Controller
             'blogLastPage' => $blogLastPage,
             'blogQuery' => $search,
             'blogCat' => $catKey,
+            'blogCategories' => self::CATEGORY_LABELS,
+            'recentPosts' => $recentPosts,
+            'popularTags' => $popularTags,
             'metaDescription' => 'Read '.$company.' guides on project planning, player interfaces, round design, and platform integration.',
             'metaKeywords' => 'Aviator software blog, Aviator articles, Aviator app development tips, Aviator platform SEO',
             'metaCanonical' => $canonicalUrl,
@@ -237,6 +250,6 @@ class BlogController extends Controller
             }
         }
 
-        return 'Aviator & platform';
+        return self::CATEGORY_LABELS['platform'];
     }
 }

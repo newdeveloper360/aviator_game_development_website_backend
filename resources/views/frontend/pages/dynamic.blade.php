@@ -6,7 +6,7 @@
     <section class="sub-hero policy-hero" aria-labelledby="policy-title">
       <div class="site-width">
         <nav class="page-breadcrumb" aria-label="Breadcrumb">
-          <a href="{{ route('frontend.home') }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ $page->title }}</span>
+          <a href="{{ route('frontend.home') }}">Home</a><span class="ui-icon icon-angle-right" aria-hidden="true"></span><span aria-current="page">{{ $page->title }}</span>
         </nav>
         <h1 id="policy-title">{{ $page->title }}</h1>
       </div>
