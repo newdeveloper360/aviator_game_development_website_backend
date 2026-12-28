@@ -43,10 +43,10 @@
       <div class="site-width section article-body">{!! $managedPage->content !!}</div>
     @endif
     <section class="site-width section" id="build-options" aria-labelledby="build-options-title">
-      <h2 id="build-options-title">Compare the two options</h2>
+      <h2 id="build-options-title" data-animate="fadeInDown">Compare the two options</h2>
       <div class="build-options portfolio-comparison">
         @foreach($serviceCards as $id => $card)
-          <article class="info-card portfolio-card" id="{{ $id }}">
+          <article class="info-card portfolio-card" id="{{ $id }}" data-animate="{{ $loop->first ? 'fadeInLeft' : 'fadeInRight' }}">
             <h3 @if($id === 'integrations') id="aviator" @endif>{{ $card['title'] }}</h3>
             <p>{{ $card['description'] }}</p>
             <dl class="portfolio-details">
@@ -67,24 +67,40 @@
           <p>Both options include access to the panel for day-to-day game operations.</p>
         </div>
         <dl class="portfolio-grid">
-          <div class="info-card portfolio-card"><dt>Live round monitoring</dt><dd>See the current round status and multiplier and review completed round results.</dd></div>
-          <div class="info-card portfolio-card"><dt>Player accounts and balances</dt><dd>Look up player accounts and review the balances shown for each account.</dd></div>
-          <div class="info-card portfolio-card"><dt>Bet and payout history</dt><dd>Find a player’s bets and payouts and check them against their round results.</dd></div>
-          <div class="info-card portfolio-card"><dt>Reporting</dt><dd>Review game activity and use reports to investigate differences in bet and payout records.</dd></div>
-          <div class="info-card portfolio-card"><dt>Game settings</dt><dd>Review and manage the game configuration available to your team.</dd></div>
-          <div class="info-card portfolio-card"><dt>Maintenance and availability</dt><dd>Check whether the game is available to players and manage its maintenance status.</dd></div>
-          <div class="info-card portfolio-card"><dt>API documentation</dt><dd>Open the API documentation from the panel when your integration team needs to check setup details.</dd></div>
+          <div class="info-card portfolio-card" data-animate="fadeInUp"><dt>Live round monitoring</dt><dd>See the current round status and multiplier and review completed round results.</dd></div>
+          <div class="info-card portfolio-card" data-animate="fadeInUp"><dt>Player accounts and balances</dt><dd>Look up player accounts and review the balances shown for each account.</dd></div>
+          <div class="info-card portfolio-card" data-animate="fadeInUp"><dt>Bet and payout history</dt><dd>Find a player’s bets and payouts and check them against their round results.</dd></div>
+          <div class="info-card portfolio-card" data-animate="fadeInUp"><dt>Reporting</dt><dd>Review game activity and use reports to investigate differences in bet and payout records.</dd></div>
+          <div class="info-card portfolio-card" data-animate="fadeInUp"><dt>Game settings</dt><dd>Review and manage the game configuration available to your team.</dd></div>
+          <div class="info-card portfolio-card" data-animate="fadeInUp"><dt>Maintenance and availability</dt><dd>Check whether the game is available to players and manage its maintenance status.</dd></div>
+          <div class="info-card portfolio-card" data-animate="fadeInUp"><dt>API documentation</dt><dd>Open the API documentation from the panel when your integration team needs to check setup details.</dd></div>
         </dl>
       </div>
     </section>
 
     <section class="site-width section" id="delivery-process" aria-labelledby="delivery-title">
-      <h2 id="delivery-title">From setup to launch</h2>
+      <h2 id="delivery-title" data-animate="fadeInDown">From setup to launch</h2>
       <ol class="delivery-steps" role="list">
-        <li><span class="delivery-icon ui-icon icon-file-invoice-solid" aria-hidden="true"></span><h3>Confirm the setup</h3><p>Choose an option and agree who is responsible for player access, accounts and wallet actions.</p></li>
-        <li><span class="delivery-icon ui-icon icon-laptop-solid" aria-hidden="true"></span><h3>Connect the platform</h3><p>Set up player launch and the agreed account and wallet connections.</p></li>
-        <li id="testing"><span class="delivery-icon ui-icon icon-clipboard-check-solid" aria-hidden="true"></span><h3>Test the game</h3><p>Check launch, round display, wallet activity and the records operators see.</p></li>
-        <li><span class="delivery-icon ui-icon icon-rocket" aria-hidden="true"></span><h3>Prepare for launch</h3><p>Review the test results and hand over the launch checklist to your team.</p></li>
+        <li data-animate="fadeIn">
+          <img class="delivery-image" src="{{ asset('assets/frontend/images/services/1.webp') }}" width="360" height="360" loading="lazy" decoding="async" alt="">
+          <h3>Confirm the setup</h3>
+          <p>Choose an option and agree who is responsible for player access, accounts and wallet actions.</p>
+        </li>
+        <li data-animate="fadeIn">
+          <img class="delivery-image" src="{{ asset('assets/frontend/images/services/2.webp') }}" width="360" height="360" loading="lazy" decoding="async" alt="">
+          <h3>Connect the platform</h3>
+          <p>Set up player launch and the agreed account and wallet connections.</p>
+        </li>
+        <li id="testing" data-animate="fadeIn">
+          <img class="delivery-image" src="{{ asset('assets/frontend/images/services/3.webp') }}" width="360" height="360" loading="lazy" decoding="async" alt="">
+          <h3>Test the game</h3>
+          <p>Check launch, round display, wallet activity and the records operators see.</p>
+        </li>
+        <li data-animate="fadeIn">
+          <img class="delivery-image" src="{{ asset('assets/frontend/images/services/5.webp') }}" width="360" height="360" loading="lazy" decoding="async" alt="">
+          <h3>Prepare for launch</h3>
+          <p>Review the test results and hand over the launch checklist to your team.</p>
+        </li>
       </ol>
       <p class="section-button"><a class="btn button button-main" href="{{ route('frontend.contact') }}#contact-form">Request a Demo <span class="ui-icon icon-arrow-right" aria-hidden="true"></span></a></p>
     </section>

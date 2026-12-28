@@ -439,17 +439,28 @@ h1 span { color: var(--accent); }
   position: relative;
   isolation: isolate;
   color: #fff;
-  background: #281319 url("../images/aviator-flight.webp") center 55% / cover;
+  background: linear-gradient(105deg, #1a1022, #36162c 65%, #551f3d);
+}
+.flight-film-media {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: url("../images/aviator.gif") center / contain no-repeat;
 }
 .flight-film::after {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(90deg,#160e28f5 0%,#1b1031c9 37%,#130c2199 57%,#130c2120 100%);
+  background: linear-gradient(90deg, #170e24f2, #1b1031c2 36%, #180e2533 61%, transparent 78%);
 }
-.flight-film-inner { min-height: clamp(480px, 44vw, 640px); display: flex; align-items: end; justify-content: space-between; gap: 22px; padding-block: clamp(48px, 6vw, 86px); }
-.flight-film-copy { max-width: 570px; }
+.flight-film-inner {
+  display: flex;
+  align-items: center;
+  min-height: clamp(320px, 33.44vw, 700px);
+  padding-block: clamp(36px, 5vw, 72px);
+}
+.flight-film-copy { width: min(48%, 520px); }
 .dark-label { background: #ffe9e826; color: #fff; }
 .flight-film :is(h1, h2), .mobile-band :is(h1, h2) { font-size: clamp(2.25rem, 4.15vw, 3.85rem); }
 .flight-film-copy > p:not(.feature-label), .mobile-copy > p:not(.feature-label) { margin: 14px 0 21px; color: #f5dfe1; max-width: 46ch; }
@@ -743,7 +754,7 @@ main:focus { outline: none; }
   background: #fff;
   box-shadow: 0 3px 12px #24171914;
 }
-.delivery-icon { color: var(--accent); font-size: 2.5rem; margin-bottom: 16px; }
+.delivery-image { width: min(100%, 145px); height: auto; margin-bottom: 16px; }
 .delivery-steps h3 { color: var(--accent-dark); letter-spacing: 0; }
 .delivery-steps p { margin-top: 13px; max-width: 26ch; color: var(--ink); line-height: 1.5; }
 .search-box { font-size: .85rem; font-weight: 700; }
@@ -861,8 +872,23 @@ input::placeholder, textarea::placeholder { font-weight: 400; }
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mobile-layout { grid-template-columns: minmax(0,1fr); }
   .phone-visual { max-width: 380px; justify-self: center; width: 100%; }
-  .flight-film-inner { flex-direction: column; align-items: start; justify-content: end; min-height: 460px; }
-  .flight-film::after { background: linear-gradient(0deg,#170d2af5 0%,#1b1031cf 48%,#130c2132 100%); }
+  .flight-film-inner {
+    min-height: 0;
+    padding-block: clamp(30px, 6vw, 44px);
+  }
+  .flight-film-copy { width: 100%; }
+  .flight-film-copy .dark-label { margin-bottom: 10px; }
+  .flight-film-copy h2 { font-size: clamp(1.75rem, 6vw, 2.3rem); }
+  .flight-film-copy h2 br { display: none; }
+  .flight-film-copy > p:not(.feature-label) { margin: 10px 0 16px; }
+  .flight-film::after {
+    background: linear-gradient(155deg, #1a1022 8%, #1a1022a8 48%, #1a10220d 100%);
+  }
+  .flight-film-media {
+    background-position: right bottom;
+    background-size: max(100%, 480px) auto;
+    opacity: .48;
+  }
 }
 @media (max-width: 490px) {
   .article-content { width: calc(100% - 32px); }
@@ -890,8 +916,43 @@ input::placeholder, textarea::placeholder { font-weight: 400; }
 @media (max-width: 367px) {
   .hero-copy { padding-bottom: 67px; }
 }
+/* Keep the entrance effects available when the Animate.css CDN is unreachable. */
+:where(.site-reveal) {
+  animation-name: site-fade;
+  animation-duration: var(--animate-duration);
+}
+.site-reveal.animate__animated {
+  --animate-duration: 550ms;
+  --reveal-distance: 12px;
+  animation-fill-mode: backwards;
+}
+.site-reveal.animate__animated:not([data-animate="fadeIn"]) { animation-name: site-slide-fade; }
+.site-reveal.animate__animated:focus-within { animation-name: none; }
+.site-reveal[data-animate="fadeInDown"] { --reveal-y: calc(-1 * var(--reveal-distance)); }
+
+@media (min-width: 741px) {
+  .site-reveal.animate__animated { --reveal-distance: 18px; }
+  .site-reveal:is([data-animate="fadeInLeft"], [data-animate="fadeInRight"]) { --reveal-y: 0px; }
+  .site-reveal[data-animate="fadeInLeft"] { --reveal-x: calc(-1 * var(--reveal-distance)); }
+  .site-reveal[data-animate="fadeInRight"] { --reveal-x: var(--reveal-distance); }
+}
+
+@keyframes site-slide-fade {
+  from {
+    opacity: 0;
+    transform: translate(var(--reveal-x, 0px), var(--reveal-y, var(--reveal-distance)));
+  }
+  to { opacity: 1; transform: translate(0, 0); }
+}
+@keyframes site-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
+  .site-reveal.animate__animated { animation: none; }
+  .flight-film-media { background: url("../images/aviator-flight.webp") center / cover no-repeat; }
   .quick-help-icon::before { animation: none; opacity: 0; }
   .quick-help-icon img { animation: none; }
 }

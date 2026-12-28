@@ -1,4 +1,4 @@
-<article class="info-card note-card">
+<article class="info-card note-card" data-animate="fadeIn">
   @if(filled($post->featured_image))
     <div class="note-cover">
       @php($cardCover = 'assets/frontend/images/blogs/'.basename($post->featured_image).'-768.webp')

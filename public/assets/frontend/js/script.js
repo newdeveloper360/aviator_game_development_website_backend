@@ -22,6 +22,22 @@ document.addEventListener("keydown", (event) => {
 });
 mobileNav.addEventListener("change", () => setMenu(false));
 
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+if ("IntersectionObserver" in window && !motionPreference.matches) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      if (motionPreference.matches) continue;
+
+      entry.target.classList.add("site-reveal", "animate__animated", `animate__${entry.target.dataset.animate}`);
+    }
+  }, { threshold: 0.12 });
+
+  const animatedElements = document.querySelectorAll("[data-animate]");
+  animatedElements.forEach((element) => revealObserver.observe(element));
+}
+
 for (const button of document.querySelectorAll("[data-open]")) {
   button.addEventListener("click", () => document.getElementById(button.dataset.open).showModal());
 }

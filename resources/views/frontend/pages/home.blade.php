@@ -21,14 +21,14 @@
     </section>
 
     <section class="site-width home-section" id="offerings" aria-labelledby="offerings-title">
-      <div class="feature-intro home-intro"><h2 id="offerings-title">Two ways to <span>add Aviator</span></h2></div>
+      <div class="feature-intro home-intro"><h2 id="offerings-title" data-animate="fadeInDown">Two ways to <span>add Aviator</span></h2></div>
       <div class="build-options">
-        <article class="info-card portfolio-card">
+        <article class="info-card portfolio-card" data-animate="fadeInLeft">
           <h3>Aviator Game API</h3>
           <p>Use your existing platform. Your team adds the player launch step and connects its account and wallet setup.</p>
           <a class="inline-link" href="{{ route('frontend.service') }}#integrations">Explore the Aviator Game API <span class="ui-icon icon-arrow-right" aria-hidden="true"></span></a>
         </article>
-        <article class="info-card portfolio-card">
+        <article class="info-card portfolio-card" data-animate="fadeInRight">
           <h3>Ready-Made Aviator Game</h3>
           <p>Start with the complete player interface and game API already connected. We confirm the launch, account and wallet setup your platform still needs.</p>
           <a class="inline-link" href="{{ route('frontend.service') }}#white-label">Explore the ready-made game <span class="ui-icon icon-arrow-right" aria-hidden="true"></span></a>
@@ -39,12 +39,13 @@
 
     <section class="flight-film" id="flight-film" aria-labelledby="film-title">
       <div class="site-width flight-film-inner">
-        <div class="flight-film-copy">
+        <div class="flight-film-copy" data-animate="fadeInLeft">
           <p class="feature-label dark-label">Simulated round</p>
-          <h2 id="film-title">Aviator game<br>preview</h2>
+          <h2 id="film-title">Aviator game <br>preview</h2>
           <p>Follow the multiplier from takeoff to the final result.</p>
           <button class="btn button button-film" type="button" data-open="flight-demo" aria-haspopup="dialog" aria-controls="flight-demo">Try the interactive demo <span class="ui-icon icon-arrow-right" aria-hidden="true"></span></button>
         </div>
+        <div class="flight-film-media" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -52,9 +53,9 @@
       <div class="site-width home-section">
         <div class="feature-intro home-intro"><h2 id="studio-title">Operator <span>Control Panel</span></h2></div>
         <dl class="portfolio-grid">
-          <div class="info-card portfolio-card"><dt>Live rounds</dt><dd>Follow the current round, live multiplier and final result.</dd></div>
-          <div class="info-card portfolio-card"><dt>Players and payouts</dt><dd>Review player accounts, balances, bets and payouts.</dd></div>
-          <div class="info-card portfolio-card"><dt>Game operations</dt><dd>Review reports, manage game settings and availability, and access API documentation.</dd></div>
+          <div class="info-card portfolio-card" data-animate="fadeInUp"><dt>Live rounds</dt><dd>Follow the current round, live multiplier and final result.</dd></div>
+          <div class="info-card portfolio-card" data-animate="fadeInUp"><dt>Players and payouts</dt><dd>Review player accounts, balances, bets and payouts.</dd></div>
+          <div class="info-card portfolio-card" data-animate="fadeInUp"><dt>Game operations</dt><dd>Review reports, manage game settings and availability, and access API documentation.</dd></div>
         </dl>
         <p class="section-button"><a class="inline-link" href="{{ route('frontend.service') }}#analytics">See all operator controls <span class="ui-icon icon-arrow-right" aria-hidden="true"></span></a></p>
       </div>
@@ -66,9 +67,9 @@
         <p>During setup, your team maps player accounts and connects wallet actions such as balance checks, bets and payouts.</p>
       </div>
       <ol class="portfolio-grid launch-flow">
-        <li class="info-card portfolio-card"><h3>Request a launch URL</h3><p>Your platform server requests a game launch URL for the signed-in player.</p></li>
-        <li class="info-card portfolio-card"><h3>Open Aviator</h3><p>Your platform opens the returned link so the player can enter the game.</p></li>
-        <li class="info-card portfolio-card"><h3>Use the connected wallet</h3><p>The game uses the player account and wallet your team connected to handle balance and round activity.</p></li>
+        <li class="info-card portfolio-card" data-animate="fadeInUp"><h3>Request a launch URL</h3><p>Your platform server requests a game launch URL for the signed-in player.</p></li>
+        <li class="info-card portfolio-card" data-animate="fadeInUp"><h3>Open Aviator</h3><p>Your platform opens the returned link so the player can enter the game.</p></li>
+        <li class="info-card portfolio-card" data-animate="fadeInUp"><h3>Use the connected wallet</h3><p>The game uses the player account and wallet your team connected to handle balance and round activity.</p></li>
       </ol>
       <p class="section-button"><a class="btn button button-main" href="{{ route('frontend.contact') }}#contact-form">Request a Demo <span class="ui-icon icon-arrow-right" aria-hidden="true"></span></a></p>
     </section>
@@ -89,7 +90,7 @@
         <input type="radio" name="flight-control" id="flight-control-mode" aria-label="Bet and Auto" aria-describedby="flight-tip-mode">
         <input type="radio" name="flight-control" id="flight-control-amount" aria-label="Stake controls" aria-describedby="flight-tip-amount">
         <input type="radio" name="flight-control" id="flight-control-action" aria-label="Round action" aria-describedby="flight-tip-action">
-        <div class="flight-guide-phone">
+        <div class="flight-guide-phone" data-animate="fadeIn">
           <div class="flight-guide-screen">
             <img class="flight-guide-image" src="{{ asset('assets/frontend/images/aviator-device-reference.webp') }}" width="1536" height="1024" loading="lazy" decoding="async" alt="Aviator mobile game showing the multiplier and player controls">
             <label class="flight-guide-pin guide-history" for="flight-control-history" aria-hidden="true">1</label>
@@ -124,12 +125,12 @@
         <h2 id="review-title">What we test <span>before launch</span></h2>
       </div>
       <ul class="review-grid">
-        <li class="info-card">
+        <li class="info-card" data-animate="fadeInUp">
           <span class="review-mark ui-icon icon-smartphone-solid" aria-hidden="true"></span>
           <h3>Mobile experience</h3>
           <p>We check that players can read the multiplier and easily tap the controls on a phone.</p>
         </li>
-        <li class="info-card">
+        <li class="info-card" data-animate="fadeInUp">
           <span class="review-mark ui-icon icon-file-invoice-solid" aria-hidden="true"></span>
           <h3>Player &amp; bet history</h3>
           <p>We verify that operators can find each player’s bets and cash-outs and match them to the right round.</p>
