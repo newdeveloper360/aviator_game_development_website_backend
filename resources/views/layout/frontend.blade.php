@@ -178,7 +178,8 @@
   @yield('overlays')
 
     <!-- Contact Popup Model -->
-    <script src="https://crm-backend.developer360.in/sdk/enquiry.v1.js" defer></script>
+    <script src="https://crm-backend.developer360.in/sdk/enquiry.v1.js?v=dialog-settings" defer></script>
+    <script defer src="https://crm-backend.developer360.in/sdk/contacts.v1.js?v=auto"></script>
   
   @stack('scripts')
 </body>
